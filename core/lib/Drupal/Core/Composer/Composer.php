@@ -44,7 +44,7 @@ class Composer {
     'phpunit/php-timer' => ['tests'],
     'phpunit/php-token-stream' => ['tests'],
     'phpunit/phpunit' => ['tests'],
-    'phpunit/php-mock-objects' => ['tests'],
+    'phpunit/phpunit-mock-objects' => ['tests'],
     'sebastian/comparator' => ['tests'],
     'sebastian/diff' => ['tests'],
     'sebastian/environment' => ['tests'],
@@ -202,7 +202,7 @@ EOT;
     $vendor_dir = $event->getComposer()->getConfig()->get('vendor-dir');
     $io = $event->getIO();
     $op = $event->getOperation();
-    if ($op->getJobType() == 'update') {
+    if ($op instanceof \Composer\DependencyResolver\Operation\UpdateOperation) {
       $package = $op->getTargetPackage();
     }
     else {

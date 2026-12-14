@@ -211,6 +211,7 @@ class InstallCommand extends Command {
     $progress_bar->finish();
     $io->writeln('<info>Username:</info> admin');
     $io->writeln("<info>Password:</info> $password");
+    return 0;
   }
 
   /**

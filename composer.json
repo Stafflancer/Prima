@@ -4,8 +4,8 @@
     "type": "project",
     "license": "GPL-2.0-or-later",
     "require": {
-        "composer/installers": "^1.0.24",
-        "wikimedia/composer-merge-plugin": "^1.4",
+        "composer/installers": "^1.12",
+        "wikimedia/composer-merge-plugin": "^2.1",
         "drupal/webform": "^5.4",
         "drupal/admin_toolbar": "^1.27"
     },
@@ -16,6 +16,10 @@
     "prefer-stable": true,
     "config": {
         "preferred-install": "dist",
+        "allow-plugins": {
+            "composer/installers": true,
+            "wikimedia/composer-merge-plugin": true
+        },
         "autoloader-suffix": "Drupal8"
     },
     "extra": {

@@ -15,6 +15,13 @@ use Drupal\Component\Serialization\YamlSymfony;
 class YamlSymfonyTest extends YamlTestBase {
 
   /**
+   * An unset YAML value deserializes as NULL.
+   */
+  public function testDecodeNull() {
+    $this->assertNull(YamlSymfony::decode(NULL));
+  }
+
+  /**
    * Tests encoding and decoding basic data structures.
    *
    * @covers ::encode

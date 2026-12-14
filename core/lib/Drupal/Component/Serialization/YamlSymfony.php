@@ -30,10 +30,12 @@ class YamlSymfony implements SerializationInterface {
    * {@inheritdoc}
    */
   public static function decode($raw) {
+    if ($raw === NULL) {
+      return NULL;
+    }
+
     try {
       $yaml = new Parser();
-      // Make sure we have a single trailing newline. A very simple config like
-      // 'foo: bar' with no newline will fail to parse otherwise.
       return $yaml->parse($raw, SymfonyYaml::PARSE_EXCEPTION_ON_INVALID_TYPE);
     }
     catch (\Exception $e) {
