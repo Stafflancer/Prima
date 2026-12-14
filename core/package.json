@@ -5,7 +5,7 @@
   "private": true,
   "engines": {
     "yarn": ">= 1.6",
-    "node": ">= 8.11"
+    "node": ">=22.13"
   },
   "scripts": {
     "build:js": "cross-env BABEL_ENV=legacy node ./scripts/js/babel-es6-build.js",
@@ -19,6 +19,9 @@
     "lint:css-checkstyle": "stylelint \"**/*.css\" --custom-formatter ./node_modules/stylelint-checkstyle-formatter/index.js",
     "test:nightwatch": "cross-env BABEL_ENV=development node -r dotenv-safe/config -r babel-register ./node_modules/.bin/nightwatch --config ./tests/Drupal/Nightwatch/nightwatch.conf.js",
     "prettier": "prettier --write \"./**/*.es6.js\" \"./tests/Drupal/Nightwatch/**/*.js\""
+  },
+  "resolutions": {
+    "source-map-resolve": "file:./scripts/js/vendor/source-map-resolve"
   },
   "devDependencies": {
     "babel-core": "^6.26.0",
